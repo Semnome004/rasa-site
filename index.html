@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.A.S.A. — ACESSO ANTECIPADO</title>
+  <meta name="theme-color" content="#050505" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Saira+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+  <div id="passwordGate" class="gate-screen">
+    <div class="gate-noise"></div>
+    <div id="gateCard" class="gate-card glass">
+      <div class="gate-main">
+        <div class="logo-3d-wrap" aria-hidden="true">
+          <div class="logo-3d">
+            <img src="assets/logo.png" alt="R.A.S.A." class="gate-logo theme-logo">
+          </div>
+        </div>
+
+        <p class="gate-kicker">ACESSO ANTECIPADO</p>
+        <h1 class="gate-title shimmer-text">PRÉ-VENDA RESTRITA</h1>
+        <p class="gate-description">
+          O acesso ao site é liberado apenas para quem tiver a senha do grupo da marca.
+        </p>
+
+        <form id="loginForm" class="gate-form">
+          <input id="passwordInput" class="gate-input" type="password" placeholder="Digite a senha" autocomplete="off" />
+          <button type="submit" class="primary-button">Entrar</button>
+        </form>
+
+        <p id="gateMessage" class="gate-message"></p>
+
+        <button id="openGameButton" type="button" class="game-link-button">não sabe a senha? jogue um jogo</button>
+      </div>
+
+      <div class="gate-lock hidden" id="gateLockScreen">
+        <div class="lock-logo-wrap">
+          <img src="assets/logo.png" alt="R.A.S.A." class="lock-logo theme-logo">
+        </div>
+        <div class="loading-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="lock-title">tente novamente daqui a um tempo</p>
+        <p class="lock-copy" id="lockCountdownText">carregando acesso...</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="app" class="app hidden">
+    <header class="topbar">
+      <a href="#" class="brand" id="brandHome">
+        <img src="assets/logo.png" alt="R.A.S.A." class="brand-logo theme-logo">
+      </a>
+
+      <div class="search-shell glass">
+        <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar itens">
+      </div>
+
+      <div class="top-actions">
+        <button class="toggle-button glass" id="themeToggle" type="button" aria-label="Alternar tema">
+          <span class="toggle-dot"></span>
+          <span id="themeLabel">modo claro</span>
+        </button>
+
+        <button class="cart-button glass" id="openCart" type="button">
+          <span>CARRINHO</span>
+          <span class="count-pill" id="cartCount">0</span>
+        </button>
+
+        <a class="terms-link" href="#footer">TERMOS</a>
+      </div>
+    </header>
+
+    <section class="hero-line"></section>
+
+    <section class="site-banner">
+      <div class="banner-slider glass" id="bannerSlider">
+        <div class="banner-slide active">
+          <img src="assets/banner-drop.png" alt="Banner da coleção 1" class="banner-image" onerror="this.onerror=null;this.src='assets/logo.png';this.classList.add('banner-fallback');">
+          <div class="banner-overlay">
+            <p class="banner-kicker">DROP 01</p>
+            <h2 class="banner-title">R.A.S.A. — ACESSO ANTECIPADO</h2>
+            <p class="banner-text">3 camisas boxy. Preto e branco. Pré-venda restrita.</p>
+          </div>
+        </div>
+        <div class="banner-slide">
+          <img src="assets/banner2.png" alt="Banner da coleção 2" class="banner-image" onerror="this.onerror=null;this.src='assets/banner-drop.png';">
+          <div class="banner-overlay">
+            <p class="banner-kicker">DROP 01</p>
+            <h2 class="banner-title">PEÇAS LIMITADAS</h2>
+            <p class="banner-text">Acesso fechado, estoque curto e liberação por senha.</p>
+          </div>
+        </div>
+        <div class="banner-slide">
+          <img src="assets/banner3.png" alt="Banner da coleção 3" class="banner-image" onerror="this.onerror=null;this.src='assets/banner-drop.png';">
+          <div class="banner-overlay">
+            <p class="banner-kicker">GRUPO EXCLUSIVO</p>
+            <h2 class="banner-title">ENTRA PRIMEIRO QUEM CHEGA NA HORA</h2>
+            <p class="banner-text">A senha aparece nos stories. O grupo recebe antes.</p>
+          </div>
+        </div>
+
+        <button class="banner-nav prev" id="bannerPrev" type="button" aria-label="Banner anterior">‹</button>
+        <button class="banner-nav next" id="bannerNext" type="button" aria-label="Próximo banner">›</button>
+
+        <div class="banner-dots" id="bannerDots">
+          <button class="banner-dot active" data-banner-index="0" type="button" aria-label="Ir para banner 1"></button>
+          <button class="banner-dot" data-banner-index="1" type="button" aria-label="Ir para banner 2"></button>
+          <button class="banner-dot" data-banner-index="2" type="button" aria-label="Ir para banner 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalogView">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DROP 01</p>
+          <h2>Pré-venda liberada</h2>
+        </div>
+        <p class="section-copy">Peças em preto e branco, visual limpo, acesso restrito e compra direta sem firula.</p>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="detail-view hidden" id="detailView">
+      <button class="back-button" id="backToCatalog" type="button">← voltar</button>
+
+      <div class="detail-layout">
+        <div class="detail-gallery">
+          <div class="detail-main-image glass">
+            <button class="gallery-nav prev" id="galleryPrev" type="button" aria-label="Foto anterior">‹</button>
+            <img id="detailMainImage" src="" alt="">
+            <button class="gallery-nav next" id="galleryNext" type="button" aria-label="Próxima foto">›</button>
+          </div>
+          <div class="detail-thumbs" id="detailThumbs"></div>
+          <p class="thumb-hint">Use as setas ou toque nas miniaturas para navegar.</p>
+        </div>
+
+        <div class="detail-info">
+          <h2 id="detailName" class="detail-title"></h2>
+
+          <div class="detail-field">
+            <label for="colorSelect">COR</label>
+            <select id="colorSelect" class="detail-select">
+              <option value="preto">Preto</option>
+              <option value="branco">Branco</option>
+            </select>
+          </div>
+
+          <div class="detail-field">
+            <label for="sizeSelect">TAMANHO</label>
+            <select id="sizeSelect" class="detail-select">
+              <option value="P">P</option>
+              <option value="M">M</option>
+              <option value="G">G</option>
+              <option value="GG">GG</option>
+            </select>
+          </div>
+
+          <p id="detailPrice" class="detail-price"></p>
+
+          <div class="quantity-row glass">
+            <button type="button" id="qtyMinus">−</button>
+            <span id="qtyValue">1</span>
+            <button type="button" id="qtyPlus">+</button>
+          </div>
+
+          <button id="detailAddToCart" class="primary-button wide-button" type="button">
+            ADICIONAR AO CARRINHO
+          </button>
+
+          <ul id="detailBullets" class="detail-bullets"></ul>
+
+          <div class="detail-text" id="detailDescription"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer" class="footer">
+      <div class="footer-line"></div>
+
+      <div class="footer-grid">
+        <div class="footer-block glass">
+          <p class="eyebrow">NOVIDADES</p>
+          <h3>Drop, reposição e acesso</h3>
+          <p>Quem entra no grupo recebe a senha primeiro, vê as peças antes e acompanha o próximo lançamento.</p>
+        </div>
+
+        <div class="footer-block glass">
+          <p class="eyebrow">MAIS VENDIDOS</p>
+          <ul class="footer-list">
+            <li>Survival Polo [Verde]</li>
+            <li>Survival Polo [Off-White]</li>
+            <li>Camiseta Survival Logo Pixelada [Preta]</li>
+          </ul>
+        </div>
+
+        <div class="footer-block glass">
+          <p class="eyebrow">INFORMAÇÕES</p>
+          <ul class="footer-list">
+            <li>Pré-venda sujeita ao prazo de produção</li>
+            <li>Pagamento e envio definidos no checkout</li>
+            <li>Trocas conforme política da marca</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Seu carrinho</h2>
+      <button type="button" id="closeCart" class="close-button">×</button>
+    </div>
+
+    <div class="cart-body" id="cartItems">
+      <p class="empty-state">Seu carrinho está vazio.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+      <div class="cart-urgency"><span class="pulse-dot"></span><strong id="cartScarcityText">Peças limitadas — sem garantia de reposição</strong></div>
+      <button class="primary-button wide-button premium-checkout-button" id="finishPurchase" type="button">Garantir minha peça</button>
+      <p id="checkoutMessage" class="checkout-message"></p>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <div id="gameModal" class="game-modal hidden">
+    <div class="game-backdrop" id="closeGameBackdrop"></div>
+    <div class="game-panel glass">
+      <div class="game-top">
+        <div>
+          <p class="eyebrow">MINIGAME</p>
+          <h3>corre da camisa</h3>
+        </div>
+        <button id="closeGameButton" type="button" class="close-button">×</button>
+      </div>
+      <p class="game-instructions">Aperte espaço, seta para cima ou toque na tela para pular. Desvie dos muros.</p>
+      <canvas id="runnerCanvas" width="900" height="300" aria-label="Jogo da camisa correndo dos muros"></canvas>
+      <div class="game-hud">
+        <span id="gameStatus">toque para começar</span>
+        <span id="gameScore">00000</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
